@@ -1,7 +1,7 @@
 const request = require("request")
 
 const forecast = (address, callback) => {
-    const APIKEYWEATHER = "##############" // Add your API key here 
+    const APIKEYWEATHER = process.env.APIKEYWEATHER || "##############" // Set APIKEYWEATHER env variable
     const urlWeather = `http://api.weatherapi.com/v1/current.json?key=${APIKEYWEATHER}&q=${address}&aqi=no`
 
     request({url: urlWeather, json: true}, (error, response) => {

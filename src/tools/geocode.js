@@ -1,7 +1,7 @@
 const request = require("request")
 
 const geocode = (address, callback) => {
-    const APIKEYGEOCODE = "#############" // Add your API key here
+    const APIKEYGEOCODE = process.env.APIKEYGEOCODE || "#############" // Set APIKEYGEOCODE env variable
     const urlGeocode = `https://geocode.maps.co/search?country=${address}&api_key=${APIKEYGEOCODE}`
 
     request({url: urlGeocode, json: true}, (error, response) => {

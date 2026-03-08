@@ -26,7 +26,7 @@ submit.addEventListener("click", (e) => {
 
 const getData = async (country) => {
     try{
-        const url = `http://localhost:3000/weather?country=${country}`
+        const url = `/weather?country=${encodeURIComponent(country)}`
         const res = await fetch(url)
         const parsed = await res.json()
 
